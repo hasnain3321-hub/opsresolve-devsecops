@@ -1,0 +1,71 @@
+name: opsresolve
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: opsresolve-backend:0.1
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp
+
+    volumes:
+      - opsresolve-data:/app/data
+
+    networks:
+      - application
+
+    restart: unless-stopped
+
+    mem_limit: 256m
+
+  proxy:
+    build:
+      context: ./nginx
+
+    image: opsresolve-proxy:0.1
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1::8080"
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp
+
+    networks:
+      - application
+      - frontend
+
+    restart: unless-stopped
+
+    mem_limit: 128m
+
+volumes:
+  opsresolve-data:
+
+networks:
+  application:
+    internal: true
+
+  frontend:

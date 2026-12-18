@@ -1,0 +1,10 @@
+title = "OpsResolve Security Policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "opsresolve-demo-secret"
+description = "Synthetic training secret"
+regex = '''OPSRESOLVE_DEMO_[A-Za-z0-9]{24}'''
+keywords = ["OPSRESOLVE_DEMO_"]

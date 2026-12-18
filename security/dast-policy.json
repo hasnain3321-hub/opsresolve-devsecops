@@ -1,0 +1,7 @@
+{
+  "maximum_allowed_risk": 0,
+  "reviewed_informational": {
+    "10109": "Modern JavaScript web application detected.",
+    "10031": "No server-side input reflection observed. DOM XSS review remains limited."
+  }
+}

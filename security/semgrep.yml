@@ -1,0 +1,43 @@
+rules:
+  - id: opsresolve-unsafe-sql
+    languages: [python]
+    severity: ERROR
+    message: Avoid dynamically formatted SQL.
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - pattern: $DB.execute("..." % $VALUE, ...)
+      - pattern: $DB.execute("...".format(...), ...)
+      - pattern: $DB.execute($QUERY + $VALUE, ...)
+
+  - id: opsresolve-shell-execution
+    languages: [python]
+    severity: ERROR
+    message: Avoid unsafe shell execution.
+    pattern-either:
+      - pattern: os.system(...)
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: subprocess.Popen(..., shell=True, ...)
+
+  - id: opsresolve-python-eval
+    languages: [python]
+    severity: ERROR
+    message: Avoid dynamic code evaluation.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: opsresolve-javascript-html
+    languages: [javascript]
+    severity: ERROR
+    message: Prefer safe DOM APIs.
+    pattern-either:
+      - pattern: $ELEMENT.innerHTML = $VALUE
+      - pattern: $ELEMENT.outerHTML = $VALUE
+      - pattern: $ELEMENT.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+
+  - id: opsresolve-javascript-eval
+    languages: [javascript]
+    severity: ERROR
+    message: Avoid dynamic JavaScript evaluation.
+    pattern: eval(...)
