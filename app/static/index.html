@@ -219,57 +219,48 @@
 
     </section>
 
-    <section class="security-panel" id="security">
-        <p class="eyebrow">DEVSECOPS CONTROL CENTER</p>
-        <h2>Security & Release Center</h2>
-        <p>
-            Security assessments and release eligibility.
-        </p>
+    <section class="security-panel">
+    <span class="eyebrow">DEVSECOPS ASSURANCE</span>
+    <h2>Security Command Center</h2>
+    <p>Verified historical security assessment</p>
 
-        <div class="security-grid">
-            <article>
-                <small>01 / SOURCE</small>
-                <h3>Semgrep</h3>
-                <p>SAST assessment</p>
-                <span>Pending verification</span>
-            </article>
+    <div class="security-grid">
+        <article>
+            <small>SEMGREP</small>
+            <h3>0 Findings</h3>
+            <span>5 custom security rules</span>
+        </article>
+        <article>
+            <small>GITLEAKS</small>
+            <h3>0 Secrets</h3>
+            <span>Source and Git history</span>
+        </article>
+        <article>
+            <small>TRIVY</small>
+            <h3>76 to 0</h3>
+            <span>HIGH / CRITICAL findings</span>
+        </article>
+        <article>
+            <small>OWASP ZAP</small>
+            <h3>0 Blocking</h3>
+            <span>2 reviewed informational alerts</span>
+        </article>
+        <article>
+            <small>JENKINS</small>
+            <h3>9/9 Passed</h3>
+            <span>Build #1 | 3m 59s</span>
+        </article>
+        <article>
+            <small>RELEASE GATE</small>
+            <h3>Eligible</h3>
+            <span>12/12 business tests passed</span>
+        </article>
+    </div>
 
-            <article>
-                <small>02 / SECRETS</small>
-                <h3>Gitleaks</h3>
-                <p>Credential detection</p>
-                <span>Pending verification</span>
-            </article>
-
-            <article>
-                <small>03 / CONTAINER</small>
-                <h3>Trivy</h3>
-                <p>Vulnerability assessment</p>
-                <span>Pending verification</span>
-            </article>
-
-            <article>
-                <small>04 / RUNTIME</small>
-                <h3>OWASP ZAP</h3>
-                <p>DAST assessment</p>
-                <span>Pending verification</span>
-            </article>
-
-            <article>
-                <small>05 / AUTOMATION</small>
-                <h3>Jenkins</h3>
-                <p>CI security pipeline</p>
-                <span>Pending verification</span>
-            </article>
-
-            <article>
-                <small>06 / POLICY</small>
-                <h3>Release Gate</h3>
-                <p>Security eligibility</p>
-                <span>Not evaluated</span>
-            </article>
-        </div>
-    </section>
+    <p>Historical assessment: 19 December 2026 |
+       CI commit: 161d208 |
+       Not continuous live scanning.</p>
+</section>
 
     <footer>
         <span>OpsResolve — Secure IT Operations</span>
